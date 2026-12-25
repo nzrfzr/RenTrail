@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1"
+         xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3"
+         basedir=".." default="default" name="RenTrail-impl">
+
+    <target name="-pre-init"/>
+    <target name="-init-private">
+        <property file="nbproject/private/config.properties"/>
+        <property file="nbproject/private/private.properties"/>
+    </target>
+    <target name="-init-project" depends="-pre-init,-init-private">
+        <property file="nbproject/project.properties"/>
+    </target>
+    <target name="-init-user" depends="-init-project">
+        <property name="src.dir" value="src"/>
+        <property name="build.dir" value="build"/>
+        <property name="build.classes.dir" value="${build.dir}/classes"/>
+        <property name="dist.dir" value="dist"/>
+        <property name="dist.jar" value="${dist.dir}/RenTrail.jar"/>
+        <property name="main.class" value="rentrail.RenTrail"/>
+        <property name="javac.source" value="17"/>
+        <property name="javac.target" value="17"/>
+        <property name="source.encoding" value="UTF-8"/>
+        <property name="manifest.file" value="manifest.mf"/>
+        <mkdir dir="lib"/>
+        <path id="project.lib.classpath">
+            <fileset dir="lib" includes="*.jar"/>
+        </path>
+    </target>
+
+    <target name="init" depends="-init-user"/>
+
+    <target name="compile" depends="init" description="Compile project.">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               includeantruntime="false"
+               encoding="${source.encoding}"
+               release="${javac.source}"
+               debug="true">
+            <classpath>
+                <pathelement path="${javac.classpath}"/>
+                <path refid="project.lib.classpath"/>
+            </classpath>
+        </javac>
+        <copy todir="${build.classes.dir}" includeemptydirs="false">
+            <fileset dir="${src.dir}" excludes="**/*.java,**/*.form"/>
+        </copy>
+    </target>
+
+    <target name="jar" depends="compile" description="Build JAR.">
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${dist.dir}/lib"/>
+        <copy todir="${dist.dir}/lib" failonerror="false">
+            <fileset dir="lib" includes="*.jar"/>
+        </copy>
+        <pathconvert property="manifest.classpath" pathsep=" ">
+            <path refid="project.lib.classpath"/>
+            <flattenmapper/>
+            <map from="" to="lib/"/>
+        </pathconvert>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Class-Path" value="${manifest.classpath}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile" description="Run main class.">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement path="${build.classes.dir}"/>
+                <pathelement path="${javac.classpath}"/>
+                <path refid="project.lib.classpath"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="clean" depends="init" description="Clean build products.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="default" depends="jar" description="Build whole project."/>
+</project>
