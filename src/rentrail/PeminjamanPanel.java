@@ -41,7 +41,6 @@ import rentrail.Interface.peminjaman_interface;
 
 public class PeminjamanPanel extends JPanel {
 
-    private final MainMenu mainMenu;
     private final peminjam_interface peminjamService = new peminjam_imple();
     private final barang_interface barangService = new barang_imple();
     private final peminjaman_interface peminjamanService = new peminjaman_imple();
@@ -65,22 +64,13 @@ public class PeminjamanPanel extends JPanel {
 
     private final List<detail_peminjaman_entity> draftItems = new ArrayList<>();
 
-    public PeminjamanPanel(MainMenu mainMenu) {
-        this.mainMenu = mainMenu;
+    public PeminjamanPanel() {
         initComponents();
     }
 
     private void initComponents() {
         setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
-        // Header dengan judul dan tombol Admin
-        JPanel topBar = new JPanel(new BorderLayout());
-        topBar.add(new JLabel("RenTrail - Input Transaksi Penyewaan Baru"), BorderLayout.WEST);
-        JButton btnAdmin = new JButton("Admin");
-        btnAdmin.addActionListener(e -> mainMenu.showAdmin());
-        topBar.add(btnAdmin, BorderLayout.EAST);
-        add(topBar, BorderLayout.NORTH);
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         // Panel tengah berisi form info transaksi + daftar barang
         JPanel centerPanel = new JPanel(new BorderLayout(8, 8));

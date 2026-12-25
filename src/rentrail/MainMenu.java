@@ -11,7 +11,7 @@ public class MainMenu extends JFrame {
 
     private final CardLayout cardLayout;
     private final JPanel container;
-    private final PeminjamanPanel peminjamanPanel;
+    private final HomePanel homePanel;
     private final AdminPanel adminPanel;
 
     public MainMenu() {
@@ -23,10 +23,10 @@ public class MainMenu extends JFrame {
         cardLayout = new CardLayout();
         container = new JPanel(cardLayout);
 
-        peminjamanPanel = new PeminjamanPanel(this);
+        homePanel = new HomePanel(this);
         adminPanel = new AdminPanel(this);
 
-        container.add(peminjamanPanel, CARD_HOME);
+        container.add(homePanel, CARD_HOME);
         container.add(adminPanel, CARD_ADMIN);
 
         setContentPane(container);
@@ -34,7 +34,7 @@ public class MainMenu extends JFrame {
     }
 
     public void showHome() {
-        peminjamanPanel.loadMasterOptions();
+        homePanel.refreshAll();
         cardLayout.show(container, CARD_HOME);
     }
 

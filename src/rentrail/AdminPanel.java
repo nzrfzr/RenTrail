@@ -11,8 +11,6 @@ public class AdminPanel extends JPanel {
 
     private final MainMenu mainMenu;
     private final DataPeminjamanPanel dataPeminjamanPanel;
-    private final PengembalianPanel pengembalianPanel;
-    private final DataPeminjamPanel dataPeminjamPanel;
     private final DataBarangPanel dataBarangPanel;
     private final KategoriBarangPanel kategoriBarangPanel;
     private final LaporanPanel laporanPanel;
@@ -20,8 +18,6 @@ public class AdminPanel extends JPanel {
     public AdminPanel(MainMenu mainMenu) {
         this.mainMenu = mainMenu;
         this.dataPeminjamanPanel = new DataPeminjamanPanel();
-        this.pengembalianPanel = new PengembalianPanel();
-        this.dataPeminjamPanel = new DataPeminjamPanel();
         this.dataBarangPanel = new DataBarangPanel();
         this.kategoriBarangPanel = new KategoriBarangPanel();
         this.laporanPanel = new LaporanPanel();
@@ -41,8 +37,6 @@ public class AdminPanel extends JPanel {
 
         JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.addTab("Data Peminjaman", dataPeminjamanPanel);
-        tabbedPane.addTab("Pengembalian", pengembalianPanel);
-        tabbedPane.addTab("Data Peminjam", dataPeminjamPanel);
         tabbedPane.addTab("Data Barang", dataBarangPanel);
         tabbedPane.addTab("Kategori Barang", kategoriBarangPanel);
         tabbedPane.addTab("Laporan", laporanPanel);
@@ -53,8 +47,6 @@ public class AdminPanel extends JPanel {
 
     public void refreshAll() {
         dataPeminjamanPanel.loadTable();
-        pengembalianPanel.loadTransaksiBerjalan();
-        dataPeminjamPanel.loadTable("");
         dataBarangPanel.loadKategoriOptions();
         dataBarangPanel.loadTable("");
         kategoriBarangPanel.loadTable("");
@@ -64,14 +56,12 @@ public class AdminPanel extends JPanel {
     private void refreshTab(int index) {
         switch (index) {
             case 0 -> dataPeminjamanPanel.loadTable();
-            case 1 -> pengembalianPanel.loadTransaksiBerjalan();
-            case 2 -> dataPeminjamPanel.loadTable("");
-            case 3 -> {
+            case 1 -> {
                 dataBarangPanel.loadKategoriOptions();
                 dataBarangPanel.loadTable("");
             }
-            case 4 -> kategoriBarangPanel.loadTable("");
-            case 5 -> laporanPanel.loadLaporan();
+            case 2 -> kategoriBarangPanel.loadTable("");
+            case 3 -> laporanPanel.loadLaporan();
             default -> {
             }
         }

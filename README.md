@@ -4,11 +4,12 @@ Aplikasi desktop sederhana untuk mengelola penyewaan barang outdoor menggunakan 
 
 ## Fitur Utama
 
-- **Halaman Utama**: input transaksi penyewaan baru (multi-barang, snapshot tarif & denda, pembayaran awal opsional) + tombol **Admin**.
-- **Halaman Admin** (`JTabbedPane`):
-  - Data Peminjaman (cari, filter status, detail, edit sesuai aturan, pembayaran/refund, batalkan).
+- **Halaman Utama** (`JTabbedPane` + tombol **Admin**):
+  - Peminjaman (input transaksi penyewaan baru multi-barang, snapshot tarif & denda, pembayaran awal opsional).
   - Pengembalian (mendukung pengembalian sebagian/bertahap, kondisi baik/rusak/hilang, denda keterlambatan).
   - Data Peminjam (CRUD, cari, aktif/nonaktif).
+- **Halaman Admin** (`JTabbedPane` + tombol **Kembali ke Halaman Utama**):
+  - Data Peminjaman (cari, filter status, detail, edit sesuai aturan, pembayaran/refund, batalkan).
   - Data Barang (CRUD, cari, aktif/nonaktif, perhitungan `stok_dipinjam`).
   - Kategori Barang (CRUD, cari, aktif/nonaktif).
   - Laporan (penyewaan, pengembalian, stok, pembayaran & piutang, keterlambatan + cetak tabel).
