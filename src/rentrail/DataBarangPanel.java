@@ -185,7 +185,7 @@ public class DataBarangPanel extends JPanel {
             tableModel.setRowCount(0);
             for (barang_entity b : list) {
                 tableModel.addRow(new Object[]{
-                    b.getIdBarang(),
+                    FormatId.format(FormatId.PREFIX_BARANG, b.getIdBarang()),
                     b.getKodeBarang(),
                     b.getNamaBarang(),
                     b.getNamaKategori(),
@@ -208,13 +208,13 @@ public class DataBarangPanel extends JPanel {
         if (row < 0) {
             return;
         }
-        int id = (Integer) tableModel.getValueAt(row, 0);
+        int id = FormatId.parseIntId(String.valueOf(tableModel.getValueAt(row, 0)));
         try {
             barang_entity b = barangService.getById(id);
             if (b == null) {
                 return;
             }
-            txtId.setText(String.valueOf(b.getIdBarang()));
+            txtId.setText(FormatId.format(FormatId.PREFIX_BARANG, b.getIdBarang()));
             txtKode.setText(b.getKodeBarang());
             txtNama.setText(b.getNamaBarang());
             txtHargaSewa.setText(b.getHargaSewaPerHari().toPlainString());
@@ -246,7 +246,7 @@ public class DataBarangPanel extends JPanel {
         try {
             barang_entity b = new barang_entity();
             if (isUpdate) {
-                b.setIdBarang(Integer.parseInt(txtId.getText().trim()));
+                b.setIdBarang(FormatId.parseIntId(txtId.getText()));
             }
             b.setKodeBarang(txtKode.getText());
             b.setNamaBarang(txtNama.getText());
@@ -304,7 +304,7 @@ public class DataBarangPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Pilih barang dari tabel terlebih dahulu.");
             return;
         }
-        int id = Integer.parseInt(txtId.getText().trim());
+        int id = FormatId.parseIntId(txtId.getText());
         boolean statusBaru = !chkAktif.isSelected();
         try {
             barangService.setAktif(id, statusBaru);

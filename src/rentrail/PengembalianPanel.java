@@ -147,7 +147,7 @@ public class PengembalianPanel extends JPanel {
             for (detail_peminjaman_entity d : currentTransaksi.getDetailList()) {
                 if (d.getSisaBelumDiselesaikan() > 0) {
                     tableModel.addRow(new Object[]{
-                        d.getIdDetail(),
+                        FormatId.format(FormatId.PREFIX_DETAIL, d.getIdDetail()),
                         d.getKodeBarang(),
                         d.getNamaBarang(),
                         d.getJumlahPinjam(),
@@ -219,7 +219,7 @@ public class PengembalianPanel extends JPanel {
             int hilang = parseIntSafe(tableModel.getValueAt(i, 9));
             if (baik + rusak + hilang > 0) {
                 detail_pengembalian_entity d = new detail_pengembalian_entity();
-                d.setIdDetailPeminjaman((Long) tableModel.getValueAt(i, 0));
+                d.setIdDetailPeminjaman(FormatId.parseLongId(String.valueOf(tableModel.getValueAt(i, 0))));
                 d.setJumlahBaik(baik);
                 d.setJumlahRusak(rusak);
                 d.setJumlahHilang(hilang);

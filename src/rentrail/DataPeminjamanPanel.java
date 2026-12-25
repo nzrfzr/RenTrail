@@ -114,7 +114,7 @@ public class DataPeminjamanPanel extends JPanel {
             tableModel.setRowCount(0);
             for (peminjaman_entity p : list) {
                 tableModel.addRow(new Object[]{
-                    p.getIdPeminjaman(),
+                    FormatId.format(FormatId.PREFIX_PEMINJAMAN, p.getIdPeminjaman()),
                     p.getKodePeminjaman(),
                     p.getNamaPeminjam(),
                     p.getTanggalPinjam(),
@@ -139,7 +139,7 @@ public class DataPeminjamanPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Pilih transaksi terlebih dahulu.");
             return null;
         }
-        return (Long) tableModel.getValueAt(row, 0);
+        return FormatId.parseLongId(String.valueOf(tableModel.getValueAt(row, 0)));
     }
 
     private void lihatDetail() {
@@ -281,7 +281,7 @@ public class DataPeminjamanPanel extends JPanel {
                 }
             };
             for (detail_peminjaman_entity d : p.getDetailList()) {
-                editModel.addRow(new Object[]{d.getIdBarang(), d.getKodeBarang(), d.getNamaBarang(), d.getJumlahPinjam()});
+                editModel.addRow(new Object[]{FormatId.format(FormatId.PREFIX_BARANG, d.getIdBarang()), d.getKodeBarang(), d.getNamaBarang(), d.getJumlahPinjam()});
             }
             JTable editTable = new JTable(editModel);
             dialog.add(new JScrollPane(editTable), BorderLayout.CENTER);
@@ -303,7 +303,7 @@ public class DataPeminjamanPanel extends JPanel {
                         int qty = Integer.parseInt(String.valueOf(editModel.getValueAt(i, 3)).trim());
                         if (qty > 0) {
                             detail_peminjaman_entity d = new detail_peminjaman_entity();
-                            d.setIdBarang((Integer) editModel.getValueAt(i, 0));
+                            d.setIdBarang(FormatId.parseIntId(String.valueOf(editModel.getValueAt(i, 0))));
                             d.setJumlahPinjam(qty);
                             newDetails.add(d);
                         }

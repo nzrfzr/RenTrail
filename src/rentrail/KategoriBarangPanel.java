@@ -144,7 +144,7 @@ public class KategoriBarangPanel extends JPanel {
             tableModel.setRowCount(0);
             for (kategori_barang_entity k : list) {
                 tableModel.addRow(new Object[]{
-                    k.getIdKategori(),
+                    FormatId.format(FormatId.PREFIX_KATEGORI, k.getIdKategori()),
                     k.getNamaKategori(),
                     k.getDeskripsi() == null ? "" : k.getDeskripsi(),
                     k.isStatusAktif() ? "Aktif" : "Nonaktif"
@@ -187,7 +187,7 @@ public class KategoriBarangPanel extends JPanel {
             return;
         }
         kategori_barang_entity data = new kategori_barang_entity();
-        data.setIdKategori(Integer.parseInt(txtId.getText().trim()));
+        data.setIdKategori(FormatId.parseIntId(txtId.getText()));
         data.setNamaKategori(txtNama.getText());
         data.setDeskripsi(txtDeskripsi.getText());
         data.setStatusAktif(chkAktif.isSelected());
@@ -206,7 +206,7 @@ public class KategoriBarangPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Pilih kategori dari tabel terlebih dahulu.");
             return;
         }
-        int id = Integer.parseInt(txtId.getText().trim());
+        int id = FormatId.parseIntId(txtId.getText());
         boolean statusBaru = !chkAktif.isSelected();
         try {
             service.setAktif(id, statusBaru);

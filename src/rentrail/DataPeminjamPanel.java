@@ -140,7 +140,7 @@ public class DataPeminjamPanel extends JPanel {
             tableModel.setRowCount(0);
             for (peminjam_entity p : list) {
                 tableModel.addRow(new Object[]{
-                    p.getIdPeminjam(),
+                    FormatId.format(FormatId.PREFIX_PEMINJAM, p.getIdPeminjam()),
                     p.getNamaLengkap(),
                     p.getNik() == null ? "" : p.getNik(),
                     p.getNoHp() == null ? "" : p.getNoHp(),
@@ -189,7 +189,7 @@ public class DataPeminjamPanel extends JPanel {
             return;
         }
         peminjam_entity data = new peminjam_entity();
-        data.setIdPeminjam(Integer.parseInt(txtId.getText().trim()));
+        data.setIdPeminjam(FormatId.parseIntId(txtId.getText()));
         data.setNamaLengkap(txtNama.getText());
         data.setNik(txtNik.getText());
         data.setNoHp(txtNoHp.getText());
@@ -210,7 +210,7 @@ public class DataPeminjamPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Pilih peminjam dari tabel terlebih dahulu.");
             return;
         }
-        int id = Integer.parseInt(txtId.getText().trim());
+        int id = FormatId.parseIntId(txtId.getText());
         boolean statusBaru = !chkAktif.isSelected();
         try {
             service.setAktif(id, statusBaru);
