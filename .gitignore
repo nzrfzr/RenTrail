@@ -1,0 +1,25 @@
+# Dokumentasi lokal
+docs/
+
+# NetBeans / Ant build artifacts
+build/
+dist/
+nbproject/private/
+*.class
+*.jar
+!lib/*.jar
+
+# Logs & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+
+# Local config / credentials (jika digunakan nanti)
+config.properties
+.env
