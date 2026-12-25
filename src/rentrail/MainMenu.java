@@ -11,6 +11,8 @@ public class MainMenu extends JFrame {
 
     private final CardLayout cardLayout;
     private final JPanel container;
+    private final PeminjamanPanel peminjamanPanel;
+    private final AdminPanel adminPanel;
 
     public MainMenu() {
         setTitle("RenTrail - Penyewaan Barang Outdoor");
@@ -21,14 +23,23 @@ public class MainMenu extends JFrame {
         cardLayout = new CardLayout();
         container = new JPanel(cardLayout);
 
+        peminjamanPanel = new PeminjamanPanel(this);
+        adminPanel = new AdminPanel(this);
+
+        container.add(peminjamanPanel, CARD_HOME);
+        container.add(adminPanel, CARD_ADMIN);
+
         setContentPane(container);
+        showHome();
     }
 
-    public void showCard(String name) {
-        cardLayout.show(container, name);
+    public void showHome() {
+        peminjamanPanel.loadMasterOptions();
+        cardLayout.show(container, CARD_HOME);
     }
 
-    public JPanel getContainer() {
-        return container;
+    public void showAdmin() {
+        adminPanel.refreshAll();
+        cardLayout.show(container, CARD_ADMIN);
     }
 }
